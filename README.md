@@ -1,26 +1,96 @@
+
 # Email Template Manager
-Minimalny dodatek do pisania wiadomości Outlook (Office.js, TypeScript, manifest XML). Gotowe pliki statyczne – nie trzeba uruchamiać poleceń instalacji ani kompilacji.
 
-## Publikacja
-1. W GitHub utwórz publiczne repozytorium (np. outlook-template-manager).
-2. Wgraj wszystkie pliki z tego archiwum do katalogu głównego repozytorium.
-3. Settings → Pages → Deploy from a branch → main → / (root) → Save.
-4. Po publikacji otwórz adres strony z Settings → Pages. Kliknij Pobierz manifest.xml.
-5. Otwórz https://aka.ms/olksideload → My add-ins → Add a custom add-in → Add from File. Wskaż manifest.
-6. W oknie tworzenia NOWEJ wiadomości, w menu Apps, wybierz Email Template Manager.
-7. Importuj prywatny szablon JSON z dysku. Nie publikuj go w repozytorium.
+A lightweight, open-source Outlook add-in for creating and managing reusable email templates with dynamic variables.
 
-## Użycie i bezpieczeństwo
-- Wybierz szablon, uzupełnij pola, kliknij Wstaw do wiadomości.
-- Wstawianie zmienia temat i poprzedza dotychczasową treść, np. podpis; nie wysyła wiadomości i nie ustawia adresata.
-- Numer faktury i inne wartości wpisane do pól nie są zapisywane w bibliotece ani wysyłane do serwera aplikacji.
-- Szablony zapisuje Office.context.roamingSettings do skrzynki użytkownika; nie przechowuj tam haseł, tokenów ani informacji wymagających zabezpieczonego magazynu. Limit biblioteki w aplikacji 24 KB.
-- Kopię szablonów można eksportować/importować w JSON.
-- Kod taskpane ładuje Office.js z oficjalnej domeny Microsoft. Nie ma backendu ani telemetrii.
-- Poza Outlookiem interfejs działa w trybie podglądu, bez zapisu do skrzynki.
-- app.ts to źródło, app.js to gotowy skrypt przeglądarkowy (usunięte adnotacje TypeScript). Do dalszej pracy można dodać kompilator TypeScript oraz typy Office.js.
+Built with TypeScript, Office.js, HTML and CSS.
 
-Dokumentacja:
-- https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/sideload-outlook-add-ins-for-testing
-- https://learn.microsoft.com/en-us/office/dev/add-ins/outlook/insert-data-in-the-body
-- https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+## Features
+
+- Reusable email templates with dynamic variables
+- Automatically generated input forms
+- Live message preview
+- HTML-formatted message insertion
+- Automatic date and billing period formatting
+- Built-in template editor
+- JSON import and export
+- Template storage using Outlook RoamingSettings
+
+## Installation
+
+1. Open the deployed GitHub Pages application.
+2. Download the generated `manifest.xml` file.
+3. Open [Outlook Add-ins](https://aka.ms/olksideload).
+4. Select **My add-ins → Add a custom add-in → Add from File**.
+5. Upload the manifest and confirm the installation.
+6. Open a new email and launch **Email Template Manager** from the Apps menu.
+
+## Usage
+
+Create a template using placeholders enclosed in double curly braces.
+
+### Subject
+
+```
+Invoice specification - {{date}} - {{invoice}}
+```
+
+### Body
+
+```
+Hello,
+
+Please find attached the specification for invoice **{{invoice}}**
+for the billing period {{period}}.
+```
+
+The add-in automatically detects template variables and generates the corresponding input fields.
+
+### Built-in Variables
+
+| Variable | Description |
+|---|---|
+| `{{date}}` | Date formatted as DD/MM/YYYY |
+| `{{period}}` | Billing period derived from the selected date |
+
+Custom variables can be defined directly within any template.
+
+## Architecture
+
+| Component | Purpose |
+|---|---|
+| TypeScript | Application logic and template processing |
+| Office.js | Outlook integration |
+| XML manifest | Add-in registration |
+| GitHub Pages | Static application hosting |
+| RoamingSettings | Template persistence |
+
+The application includes browser-ready JavaScript and requires no backend or build process for deployment.
+
+## Privacy and Data Storage
+
+Templates are stored in Outlook RoamingSettings, associated with the user's mailbox and add-in.
+
+The application has no custom backend or telemetry. Values entered into template fields are not persisted in the template library or transmitted to an application backend.
+
+The template library supports JSON import and export and has an application-defined storage limit of 24 KB.
+
+## Compatibility
+
+Designed for:
+
+- Outlook on the web
+- Outlook for Windows
+- Outlook for macOS
+
+Currently verified in Outlook on the web using a personal Microsoft 365 Family account.
+
+## Limitations
+
+- Outlook mobile message composition is not supported.
+- Recipients and attachments are managed manually.
+- Desktop compatibility requires further validation.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
